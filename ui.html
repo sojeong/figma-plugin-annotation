@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Tidy up: annotations</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background: #ffffff;
+            color: #000000;
+        }
+        
+        .header {
+            margin-bottom: 6px;
+        }
+        
+        .title-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+        
+        .title-icon {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 6px;
+            background-image: url('https://assetstorage.krrt.io/1272412169579888527/3ef55244-be72-4008-add1-e486c70f2643/width_96_height_96.webp');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #000000;
+        }
+        
+        .description {
+            color: #000000;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .options-container {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .option-card {
+            width: 120px;
+            height: 102px;
+            background: #F7F8F9;
+            border-radius: 8px;
+            padding: 24px 28px 28px 28px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        
+        .option-card:hover {
+            background: #EEEFF1;
+        }
+        
+        .option-card:active {
+            background: #E8EAEE;
+        }
+        
+        .option-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            width: 100%;
+            margin-bottom: 0;
+        }
+        
+        .icon-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 4px;
+        }
+        
+        .frame-icon {
+            width: 24px;
+            height: 24px;
+            background-image: url('https://assetstorage.krrt.io/1272412169579888527/9935e2d8-9ba4-4aa3-ada8-eff38f081a40/width_96_height_96.webp');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .or-text {
+            font-size: 10px;
+            color: #000000;
+        }
+        
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background-image: url('https://assetstorage.krrt.io/1272412169579888527/4a437411-6478-4f7f-bc73-d38b44813046/width_96_height_96.webp');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .page-icon {
+            width: 34px;
+            height: 34px;
+            background-image: url('https://assetstorage.krrt.io/1272412169579888527/a5b45d6e-b8b4-4049-9c6b-471d52b4a9ea/width_136_height_136.webp');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin-bottom: 0px;
+        }
+        
+        .option-text {
+            font-size: 10px;
+            color: #000000;
+            font-weight: normal;
+            text-align: center;
+            width: 100%;
+            white-space: nowrap;
+        }
+        
+        .page-text {
+            font-size: 10px;
+            color: #000000;
+            font-weight: normal;
+            text-align: center;
+        }
+        
+        .info-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 12px;
+            background: #fff;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .info-icon {
+            width: 14px;
+            height: 14px;
+            background-image: url('https://assetstorage.krrt.io/1272412169579888527/1f2e5f66-6f0b-47f3-af30-38f3589cb24d/width_48_height_48.webp');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .info-text {
+            font-size: 10px;
+            color: #000;
+            line-height: 1.4;
+        }
+        
+        .info-text strong {
+            font-weight: 600;
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title-container">
+            <div class="title-icon"></div>
+            <div class="title">Tidy up: annotations</div>
+        </div>
+        <div class="description">
+            Choose where to delete:
+        </div>
+    </div>
+    
+    <div class="options-container">
+        <button class="option-card" id="clear-selected">
+            <div class="option-content">
+                <div class="icon-group">
+                    <div class="frame-icon"></div>
+                    <div class="or-text">or</div>
+                    <div class="section-icon"></div>
+                </div>
+                <div class="option-text">Frame / Section</div>
+            </div>
+        </button>
+        
+        <button class="option-card" id="clear-page">
+            <div class="option-content">
+                <div class="page-icon"></div>
+                <div class="page-text">This Page</div>
+            </div>
+        </button>
+    </div>
+    
+    <div class="info-section">
+        <div class="info-icon"></div>
+        <div class="info-text">
+            Delete selected areas or everything on the page. You can <strong>undo</strong> it anytime if you delete something by mistake.
+        </div>
+    </div>
+    
+    <script>
+        // 선택된 프레임/섹션의 주석 삭제
+        document.getElementById('clear-selected').addEventListener('click', () => {
+            parent.postMessage({ pluginMessage: { type: 'clear-selected' } }, '*');
+        });
+        
+        // 전체 페이지의 주석 삭제
+        document.getElementById('clear-page').addEventListener('click', () => {
+            parent.postMessage({ pluginMessage: { type: 'clear-page' } }, '*');
+        });
+    </script>
+</body>
+</html>
